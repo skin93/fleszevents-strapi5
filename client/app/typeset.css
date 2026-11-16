@@ -19,7 +19,7 @@
     font-family: var(--typeset-font-body);
     font-size: calc(var(--typeset-size) * 1.125);
     line-height: var(--typeset-leading);
-    color: var(--color-foreground, currentColor);
+    color: var(--color-muted-foreground, currentColor);
     overflow-wrap: break-word;
     margin-trim: block-start;
 
