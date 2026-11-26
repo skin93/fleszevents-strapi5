@@ -23,7 +23,7 @@ export function Event({ event, index }: Props) {
           <small className="mt-4">{event.type}</small>
           <h3
             className={cn(
-              "dark:no-underline dark:group-hover:text-teal-400 group-hover:underline transition-all duration-300 pl-0",
+              "group-hover:underline transition-all duration-300 pl-0",
               outdated ? "text-muted-foreground/30" : "text-foreground",
             )}
           >
