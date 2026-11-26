@@ -36,6 +36,7 @@ export const ALL_FESTIVALS_QUERY = gql`
         name
       }
       next_event {
+        name
         date
         endDate
         article {

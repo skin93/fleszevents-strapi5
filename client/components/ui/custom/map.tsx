@@ -125,7 +125,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
     return L.divIcon({
       html: `<div>${cluster.getChildCount()}</dvi>`,
       className:
-        "!flex !justify-center !items-center bg-teal-600 rounded-full text-white w-full h-full",
+        "!flex !justify-center !items-center !bg-black rounded-full text-white w-full h-full",
       iconSize: L.point(30, 30, true),
     });
   };
@@ -174,7 +174,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                   </div>
                 </Popup>
               </Marker>
-              <DialogContent className="border-none flex flex-col justify-between items-center max-w-3xl max-h-full overflow-y-auto custom-backdrop">
+              <DialogContent className="border-none flex flex-col justify-between items-start max-w-3xl max-h-full overflow-y-auto custom-backdrop">
                 <Image
                   src={marker.imageSrc}
                   alt={marker.imageAlt}
@@ -186,30 +186,50 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                   style={{ objectFit: "cover" }}
                   className="rounded-sm aspect-[3/2] w-full"
                 />
-                <DialogTitle className="my-0 text-white text-2xl kalam">
-                  {marker.alt}
+                <DialogTitle className="my-0 text-3xl kalam text-white">
+                  {marker.festName ? marker.festName : marker.alt}
                 </DialogTitle>
 
-                <div className="flex flex-col items-center justify-center">
-                  <p className="text-muted-foreground m-0">
-                    {marker.city} - {marker.location}
-                  </p>
+                <div className="flex flex-col items-start justify-center">
                   {marker.date && marker.endDate ? (
-                    <p className="m-0 text-muted-foreground">
-                      {formatDateToLocal(marker.date.toString())} -{" "}
-                      {formatDateToLocal(marker.endDate.toString())}
-                    </p>
+                    <div className="flex flex-row items-center gap-2">
+                      <h4 className="my-2 text-white">Data: </h4>
+                      <p className="my-2 text-muted-foreground2 dark:text-muted-foreground">
+                        {formatDateToLocal(marker.date.toString())} -{" "}
+                        {formatDateToLocal(marker.endDate.toString())}
+                      </p>
+                    </div>
                   ) : marker.date && !marker.endDate ? (
-                    <p className="m-0 text-muted-foreground">
-                      {formatDateToLocal(marker.date.toString())}
-                    </p>
+                    <div className="flex flex-row items-center gap-2">
+                      <h4 className="my-2 text-white">Data: </h4>
+                      <p className="my-2 text-muted-foreground2 dark:text-muted-foreground">
+                        {formatDateToLocal(marker.date.toString())}
+                      </p>
+                    </div>
                   ) : (
-                    <p className="text-muted-foreground">Brak daty</p>
+                    <div className="flex flex-row items-center gap-2">
+                      <p className="my-2 text-muted-foreground2 dark:text-muted-foreground">
+                        Brak daty
+                      </p>
+                    </div>
                   )}
+                  <div className="flex flex-row items-center gap-2">
+                    <h4 className="my-2 text-white">Miejscowość: </h4>
+                    <p className="my-2 text-muted-foreground2 dark:text-muted-foreground">
+                      {marker.city}
+                    </p>
+                  </div>
+                  <div className="flex flex-row items-center gap-2">
+                    <h4 className="my-2 text-white">Miejsce: </h4>
+                    <p className="my-2 text-muted-foreground2 dark:text-muted-foreground">
+                      {marker.location}
+                    </p>
+                  </div>
+
                   {!isValidUrl(marker.tickets as string) && (
                     <p
                       className={cn(
-                        "font-bold text-white",
+                        "text-white",
                         marker.tickets === null ? "hidden" : "block",
                       )}
                     >
@@ -218,7 +238,10 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                   )}
                 </div>
                 <div className="flex flex-row items-center gap-4">
-                  <Button variant={"outline"} className="hover:bg-muted">
+                  <Button
+                    variant={"outline"}
+                    className="hover:bg-muted text-black dark:text-white"
+                  >
                     <Link
                       target="_blank"
                       className="font-bold"
@@ -232,7 +255,10 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                     </Link>
                   </Button>
                   {marker.date && isValidUrl(marker.tickets as string) && (
-                    <Button variant={"outline"} className="hover:bg-muted">
+                    <Button
+                      variant={"outline"}
+                      className="hover:bg-muted text-black dark:text-white"
+                    >
                       <Link
                         target="_blank"
                         className="font-bold"
@@ -243,7 +269,10 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                       </Link>
                     </Button>
                   )}
-                  <Button variant={"outline"} className="hover:bg-muted">
+                  <Button
+                    variant={"outline"}
+                    className="hover:bg-muted text-black dark:text-white"
+                  >
                     <Link
                       href={`https://www.google.com/maps?q=${marker.position[0]},${marker.position[1]}`}
                       className="font-bold"
@@ -265,7 +294,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
           <DrawerTrigger asChild>
             <Button
               variant={"outline"}
-              className="cursor-pointer z-800 absolute left-[50%] translate-x-[-50%] top-10  w-[200px] hover:bg-muted"
+              className="cursor-pointer z-800 absolute left-[50%] translate-x-[-50%] top-10  w-[200px] hover:bg-muted text-black dark:text-white"
             >
               Filtruj
             </Button>
@@ -540,7 +569,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
               </Popover>
               <Button
                 variant={"default"}
-                className="hover:bg-muted-foreground"
+                className="dark:text-white"
                 onClick={() => {
                   handleReset();
                 }}
