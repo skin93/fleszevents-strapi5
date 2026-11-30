@@ -23,7 +23,9 @@ export default function PromoCard({ article, event }: Props) {
             className="object-cover w-full h-full"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent " />
-          <div className="p-4 absolute text-white">{article.title}</div>
+          <div className="p-4 absolute text-white font-bold">
+            {article.title}
+          </div>
         </div>
       ) : (
         <div className="flex flex-row justify-start items-end w-full h-[200px] bg-transparent shadow-md relative">
@@ -34,7 +36,7 @@ export default function PromoCard({ article, event }: Props) {
             className="object-cover w-full h-full"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent " />
-          <div className="p-4 absolute text-white">
+          <div className="p-4 absolute text-white font-bold">
             <p className="m-0"> {event?.name}</p>
             <p className="m-0">
               {format(event?.date as string, "dd MMMM yyy", { locale: pl })}
