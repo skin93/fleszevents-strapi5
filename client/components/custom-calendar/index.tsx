@@ -142,18 +142,24 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
     );
 
     return (
-      <div className="flex flex-col gap-3 pb-2">
-        <div className="flex flex-col gap-0.5">
-          <h2 className="text-base font-semibold tracking-tight mt-0">
-            Filtry
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Dostosuj wyniki wyszukiwania
-          </p>
+      <div className="w-full px-4">
+        <div className="text-base font-semibold tracking-tight m-0 p-4 ">
+          Filtry
         </div>
-
+        <Calendar
+          locale={pl}
+          timeZone="Europe/Berlin"
+          mode="single"
+          selected={date ?? undefined}
+          onSelect={(newDate) => {
+            if (newDate) setDate(newDate);
+          }}
+          modifiers={{ booked }}
+          modifiersClassNames={{ booked: "my-booked-class" }}
+          disabled={{ before: new Date() }}
+          className="rounded-md border bg-card scale-90 origin-top"
+        />
         <div className="relative">
-          <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
             type="text"
             placeholder="Szukaj frazy..."
@@ -164,27 +170,6 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
         </div>
 
         <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="calendar" className="border-b-0">
-            <AccordionTrigger className="py-2 text-lg font-medium hover:no-underline cursor-pointer">
-              {date ? formatDateToLocal(date.toString()) : "Wybierz datę"}
-            </AccordionTrigger>
-            <AccordionContent className="flex justify-center pt-1 pb-2">
-              <Calendar
-                locale={pl}
-                timeZone="Europe/Berlin"
-                mode="single"
-                selected={date ?? undefined}
-                onSelect={(newDate) => {
-                  if (newDate) setDate(newDate);
-                }}
-                modifiers={{ booked }}
-                modifiersClassNames={{ booked: "my-booked-class" }}
-                disabled={{ before: new Date() }}
-                className="rounded-md border bg-card scale-90 origin-top"
-              />
-            </AccordionContent>
-          </AccordionItem>
-
           <AccordionItem value="region">
             <AccordionTrigger className="py-2 text-lg font-medium hover:no-underline cursor-pointer">
               {region ? `Województwo: ${region}` : "Województwo"}
@@ -396,13 +381,13 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
       <div className="grid lg:grid-cols-[30%_60%] md:justify-between items-start">
         <div
           aria-label="filters-desktop"
-          className="hidden lg:flex md:flex-col md:flex-1/4 sticky top-[112px] border border-black/10 bg-white dark:border-white/5 dark:bg-card rounded-sm shadow-md p-4"
+          className="hidden lg:flex md:flex-col md:flex-1/4 sticky top-[112px] border border-black/10 bg-white dark:border-white/5 dark:bg-card rounded-sm shadow-md p-4 "
         >
           {renderFilterForm()}
         </div>
         <div
           aria-label="filters-mobile"
-          className="lg:hidden flex flex-col my-4 sticky top-[112px] z-10 bg-background/95 backdrop-blur py-2"
+          className="lg:hidden sticky top-[112px] z-10 bg-background/30 backdrop-blur py-2"
         >
           <Drawer
             open={drawerOpen}
@@ -410,11 +395,14 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
             direction="left"
           >
             <DrawerTrigger asChild>
-              <Button variant="outline" className="w-full shadow-sm">
+              <Button
+                variant="outline"
+                className="w-full shadow-sm cursor-pointer"
+              >
                 Filtruj
               </Button>
             </DrawerTrigger>
-            <DrawerContent className="max-w-[320px] p-6 overflow-y-auto">
+            <DrawerContent className="mx-auto border-none flex flex-col justify-start items-start !w-[320px] p-4 overflow-y-scroll">
               <DrawerHeader className="sr-only">
                 <DrawerTitle className="sr-only">Filtry</DrawerTitle>
                 <DrawerDescription className="sr-only">
