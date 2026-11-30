@@ -125,7 +125,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
     return L.divIcon({
       html: `<div>${cluster.getChildCount()}</dvi>`,
       className:
-        "!flex !justify-center !items-center !bg-black rounded-full text-white w-full h-full",
+        "!flex !justify-center !items-center !bg-black rounded-full text-white  h-full",
       iconSize: L.point(30, 30, true),
     });
   };
@@ -166,7 +166,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                     <DialogTrigger asChild>
                       <Button
                         variant={"outline"}
-                        className="cursor-pointer hover:bg-muted text-foreground"
+                        className="cursor-pointer  text-foreground"
                       >
                         Szczegóły
                       </Button>
@@ -184,7 +184,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                   sizes="(min-width: 768px) 720px, 100vw"
                   priority
                   style={{ objectFit: "cover" }}
-                  className="rounded-sm aspect-[3/2] w-full"
+                  className="rounded-sm aspect-[3/2] "
                 />
                 <DialogTitle className="my-0 text-3xl kalam text-white">
                   {marker.festName ? marker.festName : marker.alt}
@@ -240,7 +240,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                 <div className="flex flex-row items-center gap-4">
                   <Button
                     variant={"outline"}
-                    className="hover:bg-muted text-black dark:text-white"
+                    className=" text-black dark:text-white"
                   >
                     <Link
                       target="_blank"
@@ -257,7 +257,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                   {marker.date && isValidUrl(marker.tickets as string) && (
                     <Button
                       variant={"outline"}
-                      className="hover:bg-muted text-black dark:text-white"
+                      className=" text-black dark:text-white"
                     >
                       <Link
                         target="_blank"
@@ -271,7 +271,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                   )}
                   <Button
                     variant={"outline"}
-                    className="hover:bg-muted text-black dark:text-white"
+                    className=" text-black dark:text-white"
                   >
                     <Link
                       href={`https://www.google.com/maps?q=${marker.position[0]},${marker.position[1]}`}
@@ -293,33 +293,33 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
         <Drawer direction="left">
           <DrawerTrigger asChild>
             <Button
-              variant={"outline"}
-              className="cursor-pointer z-800 absolute left-[50%] translate-x-[-50%] top-10  w-[200px] hover:bg-muted text-black dark:text-white"
+              variant={"default"}
+              className="cursor-pointer z-800 absolute left-[50%] translate-x-[-50%] top-10  w-[200px]"
             >
               Filtruj
             </Button>
           </DrawerTrigger>
-          <DrawerContent className="mx-auto z-900 border-none flex flex-col justify-center items-start w-[300px]">
-            <DrawerHeader className="mt-0">
-              <DrawerTitle className=" py-0 my-0 ">Filtry</DrawerTitle>
+          <DrawerContent className="mx-auto z-900 border-none flex flex-col justify-start items-start !w-[300px]">
+            <DrawerHeader className="m-0 p-4">
+              <DrawerTitle className="p-0 m-0">Filtry</DrawerTitle>
             </DrawerHeader>
-            <DrawerDescription className="m-4">
+            <DrawerDescription className="sr-only">
               Wybierz jeden z poniszych filtrów
             </DrawerDescription>
-            <div className="flex flex-col gap-4 m-4 w-[300px]">
+            <div className="flex flex-col gap-4 p-4 w-full">
               <Popover open={regionPopOpen} onOpenChange={setRegionPopOpen}>
                 <PopoverTrigger asChild>
                   <Button
                     variant={"outline"}
                     role="combobox"
                     aria-expanded={regionPopOpen}
-                    className="w-full justify-between hover:bg-muted"
+                    className=" justify-between "
                   >
                     {region || "Województwo"}
                     <ChevronsUpDown className="opacity-50" />
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-full p-0 pointer-events-auto">
+                <PopoverContent className=" p-0 pointer-events-auto">
                   <Command>
                     <CommandInput
                       placeholder="Wybierz województwo..."
@@ -369,13 +369,13 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                     variant={"outline"}
                     role="combobox"
                     aria-expanded={cityPopOpen}
-                    className="w-full justify-between hover:bg-muted"
+                    className=" justify-between "
                   >
                     {city || "Miejscowość"}
                     <ChevronsUpDown className="opacity-50" />
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-full p-0 pointer-events-auto">
+                <PopoverContent className=" p-0 pointer-events-auto">
                   <Command>
                     <CommandInput
                       placeholder="Wybierz miejscowość..."
@@ -420,13 +420,13 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                     variant={"outline"}
                     role="combobox"
                     aria-expanded={locationPopOpen}
-                    className="w-full justify-between hover:bg-muted"
+                    className=" justify-between "
                   >
                     {location || "Miejsce"}
                     <ChevronsUpDown className="opacity-50" />
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-full p-0 pointer-events-auto">
+                <PopoverContent className=" p-0 pointer-events-auto">
                   <Command>
                     <CommandInput
                       placeholder="Wybierz miejsce..."
@@ -471,13 +471,13 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                     variant={"outline"}
                     role="combobox"
                     aria-expanded={festPopOpen}
-                    className="w-full justify-between hover:bg-muted"
+                    className=" justify-between "
                   >
                     {fest || "Festiwal"}
                     <ChevronsUpDown className="opacity-50" />
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-full p-0 pointer-events-auto">
+                <PopoverContent className=" p-0 pointer-events-auto">
                   <Command>
                     <CommandInput
                       placeholder="Wybierz festiwal..."
@@ -522,13 +522,13 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                     variant={"outline"}
                     role="combobox"
                     aria-expanded={genrePopOpen}
-                    className="w-full justify-between hover:bg-muted"
+                    className=" justify-between "
                   >
                     {genre || "Gatunek"}
                     <ChevronsUpDown className="opacity-50" />
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-full p-0 pointer-events-auto">
+                <PopoverContent className=" p-0 pointer-events-auto">
                   <Command>
                     <CommandInput
                       placeholder="Wybierz gatunek..."
