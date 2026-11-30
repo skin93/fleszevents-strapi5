@@ -5,10 +5,7 @@ type Props = {
 
 export default function Section({ ariaLabel, children }: Props) {
   return (
-    <section
-      aria-label={ariaLabel}
-      className={"flex flex-col justify-center p-6 items-center relative"}
-    >
+    <section aria-label={ariaLabel} className={" p-6 relative"}>
       <div className="max-w-7xl mx-auto">{children}</div>
     </section>
   );
