@@ -128,10 +128,10 @@ export default async function TagsPage({ searchParams }: Props) {
               </BreadcrumbList>
             </Breadcrumb>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 my-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 my-6">
             {tags.map((tag) => (
               <ButtonLink key={tag.documentId} href={`/tagi/${tag.slug}`}>
-                #{tag.name}
+                <div className="text-base">#{tag.name}</div>
               </ButtonLink>
             ))}
           </div>
