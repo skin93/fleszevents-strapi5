@@ -60,12 +60,12 @@ function PaginationLink({
       data-active={isActive}
       className={cn(
         buttonVariants({
-          variant: isActive ? "default" : "ghost",
+          variant: isActive ? "default" : "outline",
           size,
         }),
         isDisabled && "text-muted pointer-events-none",
         position === "middle" && "pointer-events-none",
-        className
+        className,
       )}
       {...props}
     />
@@ -80,7 +80,11 @@ function PaginationPrevious({
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("gap-1 px-2.5 sm:pl-2.5", className)}
+      className={cn(
+        "gap-1 px-2.5 sm:pl-2.5",
+        props.isDisabled ? "hidden" : "block",
+        className,
+      )}
       {...props}
     >
       <span className="block">
@@ -98,7 +102,11 @@ function PaginationNext({
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
+      className={cn(
+        "gap-1 px-2.5 sm:pr-2.5",
+        props.isDisabled ? "hidden" : "block",
+        className,
+      )}
       {...props}
     >
       <span className="block">
