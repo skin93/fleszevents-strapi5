@@ -21,26 +21,26 @@ export function Event({ event, index }: Props) {
       <Link href={`/articles/${event.article?.slug}`}>
         <div className="flex flex-col">
           <small className="mt-4">{event.type}</small>
-          <h3
-            className={cn(
-              "group-hover:underline transition-all duration-300 pl-0",
-              outdated ? "text-muted-foreground/30" : "text-foreground",
-            )}
-          >
-            {event.name}
-          </h3>
           {event?.endDate ? (
-            <p className="text-muted-foreground mt-0">
+            <p className="text-muted-foreground ">
               {format(event.date, "dd MMMM yyy", { locale: pl })} -{" "}
               {format(event.endDate, "dd MMMM yyy", { locale: pl })}
             </p>
           ) : (
-            <p className="text-muted-foreground mt-0">
+            <p className="text-muted-foreground ">
               {format(event.date, "dd MMMM yyy", { locale: pl })}
             </p>
           )}
-          <p className="mt-0 text-muted-foreground">
+          <p className=" text-muted-foreground">
             {event?.place?.city} - {event?.place?.location}
+          </p>
+          <p
+            className={cn(
+              "group-hover:underline transition-all duration-300 ",
+              outdated ? "text-muted-foreground/30" : "text-foreground",
+            )}
+          >
+            {event.name}
           </p>
         </div>
       </Link>
