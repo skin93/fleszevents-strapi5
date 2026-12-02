@@ -16,11 +16,10 @@ export function Event({ event, index }: Props) {
   return (
     <div className="relative">
       <div className="text-sm bg-foreground text-background p-2 absolute top-[-30] left-[-20] font-extrabold">
-        {index + 1}
+        {index + 1} | {event.type}
       </div>
       <Link href={`/articles/${event.article?.slug}`}>
         <div className="flex flex-col">
-          <small className="mt-4">{event.type}</small>
           {event?.endDate ? (
             <p className="text-muted-foreground ">
               {format(event.date, "dd MMMM yyy", { locale: pl })} -{" "}

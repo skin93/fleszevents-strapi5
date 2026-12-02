@@ -378,7 +378,7 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
         </Breadcrumb>
       </div>
 
-      <div className="grid lg:grid-cols-[30%_60%] md:justify-between items-start">
+      <div className="grid lg:grid-cols-[30%_60%] lg:justify-between items-start">
         <div
           aria-label="filters-desktop"
           className="hidden lg:flex md:flex-col md:flex-1/4 sticky top-[112px] border border-black/10 bg-white dark:border-white/5 dark:bg-card rounded-sm shadow-md p-4 "
@@ -418,16 +418,14 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
           {filteredEvents.length > 0 ? (
             <div>
               <h1 className="p-4 pl-0 text-xl font-bold">{filterTitle}</h1>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                {filteredEvents.map((event, index) => (
-                  <div
-                    key={event.documentId}
-                    className="group scale-100 hover:scale-105 transition-all duration-300 custom-backdrop relative custom-backdrop p-4"
-                  >
-                    <EventComponent index={index} event={event} />
-                  </div>
-                ))}
-              </div>
+              {filteredEvents.map((event, index) => (
+                <div
+                  key={event.documentId}
+                  className="group scale-100 hover:scale-105 transition-all duration-300 custom-backdrop relative custom-backdrop p-4 my-8"
+                >
+                  <EventComponent index={index} event={event} />
+                </div>
+              ))}
             </div>
           ) : (
             <h1 className="p-4 pl-0 text-xl">Brak wydarzeń</h1>
