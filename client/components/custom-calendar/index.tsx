@@ -338,10 +338,9 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-
         <Button
           size="sm"
-          className="w-full mt-1 h-8 text-lg"
+          className="w-full h-8 text-lg py-6 mt-6"
           onClick={handleReset}
         >
           Resetuj filtry
@@ -351,11 +350,11 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
   };
 
   const filterTitle = city
-    ? `Nadchodzące wydarzenia w: ${city}`
+    ? `Nadchodzące wydarzenia: ${city}`
     : location
-      ? `Nadchodzące wydarzenia w: ${location}`
+      ? `Nadchodzące wydarzenia: ${location}`
       : region
-        ? `Nadchodzące wydarzenia w: ${region}`
+        ? `Nadchodzące wydarzenia: ${region}`
         : "Nadchodzące wydarzenia:";
 
   return (
@@ -378,7 +377,7 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
         </Breadcrumb>
       </div>
 
-      <div className="grid lg:grid-cols-[30%_60%] lg:justify-between items-start">
+      <div className="grid lg:grid-cols-[30%_60%] lg:justify-between lg:items-start">
         <div
           aria-label="filters-desktop"
           className="hidden lg:flex md:flex-col md:flex-1/4 sticky top-[112px] border border-black/10 bg-white dark:border-white/5 dark:bg-card rounded-sm shadow-md p-4 "
@@ -387,7 +386,7 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
         </div>
         <div
           aria-label="filters-mobile"
-          className="lg:hidden sticky top-[112px] z-10 bg-background/30 backdrop-blur py-2"
+          className="lg:hidden bg-background/30 backdrop-blur py-2"
         >
           <Drawer
             open={drawerOpen}
@@ -397,7 +396,7 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
             <DrawerTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full shadow-sm cursor-pointer"
+                className="w-full shadow-sm cursor-pointer py-6"
               >
                 Filtruj
               </Button>
