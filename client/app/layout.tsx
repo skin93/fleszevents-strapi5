@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import NextTopLoader from "nextjs-toploader";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const kalam = Kalam({
   subsets: ["latin"],
@@ -85,7 +86,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <NextTopLoader color="#0d9488" height={5} />
-          <NuqsAdapter>{children}</NuqsAdapter>
+          <NuqsAdapter>
+            <TooltipProvider>{children}</TooltipProvider>
+          </NuqsAdapter>
         </ThemeProvider>
       </body>
     </html>
