@@ -36,8 +36,11 @@ const navLinks1: Array<{ title: string; path: string }> = [
 ];
 
 const navLinks2: Array<{ title: string; path: string }> = [
-  { title: "kalendarz", path: "/kalendarz" },
   { title: "festiwalowa mapa", path: "/festiwalowa-mapa" },
+  { title: "kalendarz", path: "/kalendarz" },
+];
+
+const navLinks3: Array<{ title: string; path: string }> = [
   { title: "galerie", path: "/galerie" },
   { title: "kontakt", path: "/kontakt" },
 ];
@@ -45,7 +48,7 @@ const navLinks2: Array<{ title: string; path: string }> = [
 export default function Header() {
   return (
     <header className="p-4 sticky top-0 z-50 shadow-md bg-background text-foreground">
-      <div className="max-w-7xl mx-auto flex justify-between h-20  ">
+      <div className="max-w-7xl mx-auto flex justify-between h-20">
         <div>
           <Link
             href="/"
@@ -96,7 +99,7 @@ export default function Header() {
         </nav>
 
         <div className="flex flex-row items-center">
-          <div className="hidden lg:block ">
+          <div className="block">
             <ButtonLink href="https://facebook.com/flesz.events">
               <Facebook />
             </ButtonLink>
@@ -106,33 +109,33 @@ export default function Header() {
           </div>
           <SearchDialog />
           <ModeToggle />
-          <div className="lg:hidden flex flex-col justify-center">
+          <div className="lg:hidden flex flex-row justify-center">
             <Drawer direction="right">
               <DrawerTrigger>
-                <Menu aria-label="menu-button" />
+                <Menu className="cursor-pointer" aria-label="menu-button" />
               </DrawerTrigger>
-              <DrawerContent>
+              <DrawerContent className="!w-fit justify-start gap-2 bg-muted mt-0 py-4">
                 <DrawerHeader className="hidden">
                   <DrawerTitle>Menu</DrawerTitle>
                   <DrawerDescription>Menu with nav links</DrawerDescription>
                 </DrawerHeader>
-                {navLinks1.map(({ title, path }) => (
-                  <ButtonLink key={title} href={path}>
-                    {title}
-                  </ButtonLink>
-                ))}
-                <hr />
                 {navLinks2.map(({ title, path }) => (
                   <ButtonLink key={title} href={path}>
                     {title}
                   </ButtonLink>
                 ))}
-                <ButtonLink href="https://facebook.com/flesz.events">
-                  <Facebook />
-                </ButtonLink>
-                <ButtonLink href="https://www.youtube.com/channel/UCtJGqTQUcJRNVi4gBqVqAfg">
-                  <Youtube />
-                </ButtonLink>
+                <hr />
+                {navLinks1.map(({ title, path }) => (
+                  <ButtonLink key={title} href={path}>
+                    {title}
+                  </ButtonLink>
+                ))}
+                <hr />{" "}
+                {navLinks3.map(({ title, path }) => (
+                  <ButtonLink key={title} href={path}>
+                    {title}
+                  </ButtonLink>
+                ))}
               </DrawerContent>
             </Drawer>
           </div>
