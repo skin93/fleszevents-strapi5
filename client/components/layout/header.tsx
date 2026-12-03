@@ -23,6 +23,7 @@ import {
 } from "@/components//ui/dropdown-menu";
 import { ButtonLink } from "@/components/ui/custom/button-link";
 import SearchDialog from "@/components/ui/custom/search-dialog";
+import { Separator } from "../ui/separator";
 
 const navLinks1: Array<{ title: string; path: string }> = [
   { title: "polecamy", path: "/polecamy" },
@@ -96,6 +97,11 @@ export default function Header() {
               {title}
             </ButtonLink>
           ))}
+          {navLinks3.map(({ title, path }) => (
+            <ButtonLink key={title} href={path}>
+              {title}
+            </ButtonLink>
+          ))}
         </nav>
 
         <div className="flex flex-row items-center">
@@ -114,7 +120,7 @@ export default function Header() {
               <DrawerTrigger>
                 <Menu className="cursor-pointer" aria-label="menu-button" />
               </DrawerTrigger>
-              <DrawerContent className="!w-fit justify-start gap-2 bg-muted mt-0 py-4">
+              <DrawerContent className="!w-fit justify-start gap-2 bg-muted mt-0 py-4 h-fit">
                 <DrawerHeader className="hidden">
                   <DrawerTitle>Menu</DrawerTitle>
                   <DrawerDescription>Menu with nav links</DrawerDescription>
@@ -124,13 +130,13 @@ export default function Header() {
                     {title}
                   </ButtonLink>
                 ))}
-                <hr />
+                <Separator className="bg-muted-foreground !h-[2px]" />
                 {navLinks1.map(({ title, path }) => (
                   <ButtonLink key={title} href={path}>
                     {title}
                   </ButtonLink>
                 ))}
-                <hr />{" "}
+                <Separator className="bg-muted-foreground !h-[2px]" />
                 {navLinks3.map(({ title, path }) => (
                   <ButtonLink key={title} href={path}>
                     {title}
