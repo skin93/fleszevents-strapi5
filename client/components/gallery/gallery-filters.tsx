@@ -37,7 +37,7 @@ export default function GalleryFilters() {
           }}
         />
       </Command>
-      <Button className="w-fit" onClick={handleReset}>
+      <Button variant={"default"} className="uppercase" onClick={handleReset}>
         Reset
       </Button>
     </div>

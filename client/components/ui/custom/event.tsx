@@ -15,7 +15,7 @@ export function Event({ event, index }: Props) {
     format(event.date, "yyyy/MM/dd") < format(new Date(), "yyyy/MM/dd");
   return (
     <div className="relative">
-      <div className="text-sm bg-foreground text-background p-2 absolute top-[-30] left-[-20] font-extrabold">
+      <div className="text-sm bg-foreground text-background p-2 absolute top-[-30] left-[-20] font-extrabold uppercase">
         {index + 1} | {event.type}
       </div>
       <Link href={`/articles/${event.article?.slug}`}>
@@ -35,7 +35,7 @@ export function Event({ event, index }: Props) {
           </p>
           <p
             className={cn(
-              "group-hover:underline transition-all duration-300 ",
+              "transition-all duration-300 font-bold",
               outdated ? "text-muted-foreground/30" : "text-foreground",
             )}
           >

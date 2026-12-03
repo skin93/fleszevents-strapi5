@@ -370,11 +370,11 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
           </Popover>
         </div>
         <Button
-          size="sm"
-          className="w-full h-8 text-lg py-6 mt-6"
+          variant={"reversed"}
+          className="w-full text-sm py-4 mt-6 uppercase"
           onClick={handleReset}
         >
-          Resetuj filtry
+          Reset
         </Button>
       </div>
     );
@@ -423,10 +423,10 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
           >
             <DrawerTrigger asChild>
               <Button
-                variant="outline"
-                className="w-full shadow-sm cursor-pointer py-6"
+                variant="reversed"
+                className="w-full cursor-pointer py-4 uppercase"
               >
-                Filtruj
+                Filtry
               </Button>
             </DrawerTrigger>
             <DrawerContent className="mx-auto border-none flex flex-col justify-start items-start !w-[320px] p-4 overflow-y-scroll">
@@ -444,7 +444,9 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
         <div aria-label="results" className="flex flex-col">
           {events.length > 0 ? (
             <div>
-              <h1 className="p-4 pl-0 text-xl font-bold">{filterTitle}</h1>
+              <h1 className="p-4 pl-0 text-xl font-bold uppercase">
+                {filterTitle}
+              </h1>
               {events.map((event, index) => (
                 <div
                   key={event.documentId}

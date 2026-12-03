@@ -160,14 +160,11 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
               >
                 <Popup closeButton={false} closeOnEscapeKey offset={[0, 5]}>
                   <div className="flex flex-col justify-between items-center gap-2">
-                    <h4 className="font-bold text-md m-0 text-black">
+                    <h4 className="font-bold text-lg m-0 text-black">
                       {marker.popup}
                     </h4>
                     <DialogTrigger asChild>
-                      <Button
-                        variant={"outline"}
-                        className="cursor-pointer  text-foreground"
-                      >
+                      <Button className="bg-black text-white hover:bg-muted hover:text-black dark:hover:text-white uppercase">
                         Szczegóły
                       </Button>
                     </DialogTrigger>
@@ -238,10 +235,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                   )}
                 </div>
                 <div className="flex flex-row items-center gap-4">
-                  <Button
-                    variant={"outline"}
-                    className=" text-black dark:text-white"
-                  >
+                  <Button variant={"default"} className="uppercase">
                     <Link
                       target="_blank"
                       className="font-bold"
@@ -255,10 +249,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                     </Link>
                   </Button>
                   {marker.date && isValidUrl(marker.tickets as string) && (
-                    <Button
-                      variant={"outline"}
-                      className=" text-black dark:text-white"
-                    >
+                    <Button variant={"default"} className="uppercase">
                       <Link
                         target="_blank"
                         className="font-bold"
@@ -269,10 +260,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                       </Link>
                     </Button>
                   )}
-                  <Button
-                    variant={"outline"}
-                    className=" text-black dark:text-white"
-                  >
+                  <Button variant={"default"} className="uppercase">
                     <Link
                       href={`https://www.google.com/maps?q=${marker.position[0]},${marker.position[1]}`}
                       className="font-bold"
@@ -283,7 +271,7 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                     </Link>
                   </Button>
                 </div>
-                <DialogDescription className="text-white text-start">
+                <DialogDescription className="text-muted-foreground2 dark:text-muted-foreground text-start">
                   {marker.description}
                 </DialogDescription>
               </DialogContent>
@@ -294,9 +282,9 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
           <DrawerTrigger asChild>
             <Button
               variant={"default"}
-              className="cursor-pointer z-800 absolute left-[50%] translate-x-[-50%] top-10  w-[200px]"
+              className="cursor-pointer z-800 absolute left-[50%] translate-x-[-50%] top-10 w-[200px] text-sm py-4 font-bold uppercase"
             >
-              Filtruj
+              Filtry
             </Button>
           </DrawerTrigger>
           <DrawerContent className="mx-auto z-900 border-none flex flex-col justify-start items-start !w-[300px]">
@@ -568,13 +556,13 @@ export default function Map({ markers }: { markers: MarkerType[] }) {
                 </PopoverContent>
               </Popover>
               <Button
-                variant={"default"}
-                className="dark:text-white"
+                variant={"reversed"}
+                className="w-full text-sm py-4 mt-6 font-bold uppercase"
                 onClick={() => {
                   handleReset();
                 }}
               >
-                Resetuj filtry
+                Reset
               </Button>
             </div>
           </DrawerContent>
