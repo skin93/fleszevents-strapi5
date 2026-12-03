@@ -133,7 +133,7 @@ export default async function HomePage() {
         }}
       />
       <main className="bg-foreground/3 dark:bg-foreground/8 flex flex-col items-center">
-        <div className="grid grid-cols-1 xl:grid-cols-[30%_30%_30%] container justify-between">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[30%_30%_30%] container justify-between">
           <EventsCarousel
             label="polecamy"
             category="polecamy"
