@@ -3,19 +3,13 @@
 import { Calendar } from "@/components/ui/calendar";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { Event } from "@/lib/interfaces";
 import { pl } from "date-fns/locale";
-import { formatDateToLocal } from "@/lib/utils";
 
 import { Event as EventComponent } from "../ui/custom/event";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "../ui/button";
-import { Check, Home, Search } from "lucide-react";
+import { Check, Home, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCalendarFilters } from "@/hooks/use-filters";
 import { debounce } from "nuqs";
@@ -41,6 +35,20 @@ import {
 import { Input } from "../ui/input";
 import Section from "../ui/custom/section";
 
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+
 type Props = {
   events: Event[];
   allBookedDates: string[];
@@ -48,6 +56,7 @@ type Props = {
 
 export default function CustomCalendar({ events, allBookedDates }: Props) {
   const router = useRouter();
+  const isLg = useMediaQuery("(min-width: 1024px)");
 
   const {
     filters: { region, city, location, date, type, term },
@@ -61,19 +70,10 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
 
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
 
-  const [filterSearch, setFilterSearch] = useState({
-    region: "",
-    city: "",
-    location: "",
-    type: "",
-  });
-
-  const handleSearchChange = (
-    key: keyof typeof filterSearch,
-    value: string,
-  ) => {
-    setFilterSearch((prev) => ({ ...prev, [key]: value }));
-  };
+  const [regionPopOpen, setRegionPopOpen] = useState<boolean>(false);
+  const [cityPopOpen, setCityPopOpen] = useState<boolean>(false);
+  const [locationPopOpen, setLocationPopOpen] = useState<boolean>(false);
+  const [typePopOpen, setTypePopOpen] = useState<boolean>(false);
 
   const { regions, cities, locations, types } = useMemo(() => {
     const regSet = new Set<string>();
@@ -100,17 +100,25 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
     return allBookedDates.map((d) => new Date(d));
   }, [allBookedDates]);
 
-  const filteredEvents = useMemo(() => {
-    if (city) return events.filter((e) => e.place?.city === city);
-    if (location) return events.filter((e) => e.place?.location === location);
-    if (region) return events.filter((e) => e.place?.region === region);
-    return events;
-  }, [events, city, location, region]);
+  const handleRegionChange = async function (val: string) {
+    setRegion(val);
+    setRegionPopOpen(false);
+  };
 
-  const handleRegionChange = (val: string) => setRegion(val);
-  const handleCityChange = (val: string) => setCity(val);
-  const handleLocationChange = (val: string) => setLocation(val);
-  const handleTypeChange = (val: string) => setType(val);
+  const handleCityChange = async function (val: string) {
+    setCity(val);
+    setCityPopOpen(false);
+  };
+
+  const handleLocationChange = async function (val: string) {
+    setLocation(val);
+    setLocationPopOpen(false);
+  };
+
+  const handleTypeChange = async function (val: string) {
+    setType(val);
+    setTypePopOpen(false);
+  };
 
   const handleTermChange = (val: string) => {
     setTerm(val, { limitUrlUpdates: val === "" ? undefined : debounce(500) });
@@ -123,221 +131,244 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
     setType(null);
     setRegion(null);
     setTerm(null);
-    setFilterSearch({ region: "", city: "", location: "", type: "" });
     setDrawerOpen(false);
     router.push("/calendar");
   };
   const renderFilterForm = () => {
-    const filteredRegions = regions.filter((r) =>
-      r.toLowerCase().includes(filterSearch.region.toLowerCase()),
-    );
-    const filteredCities = cities.filter((c) =>
-      c.toLowerCase().includes(filterSearch.city.toLowerCase()),
-    );
-    const filteredLocations = locations.filter((l) =>
-      l.toLowerCase().includes(filterSearch.location.toLowerCase()),
-    );
-    const filteredTypes = types.filter((t) =>
-      t.toLowerCase().includes(filterSearch.type.toLowerCase()),
-    );
-
     return (
       <div className="w-full px-4">
         <div className="text-base font-semibold tracking-tight m-0 p-4 ">
           Filtry
         </div>
-        <Calendar
-          locale={pl}
-          timeZone="Europe/Berlin"
-          mode="single"
-          selected={date ?? undefined}
-          onSelect={(newDate) => {
-            if (newDate) setDate(newDate);
-          }}
-          modifiers={{ booked }}
-          modifiersClassNames={{ booked: "my-booked-class" }}
-          disabled={{ before: new Date() }}
-          className="rounded-md border bg-card scale-90 origin-top"
-        />
-        <div className="relative">
+        <div className="flex flex-col gap-4 w-full">
+          <Calendar
+            locale={pl}
+            timeZone="Europe/Berlin"
+            mode="single"
+            selected={date ?? undefined}
+            onSelect={(newDate) => {
+              if (newDate) setDate(newDate);
+            }}
+            modifiers={{ booked }}
+            modifiersClassNames={{ booked: "my-booked-class" }}
+            disabled={{ before: new Date() }}
+            className="rounded-md border bg-card"
+          />
           <Input
             type="text"
             placeholder="Szukaj frazy..."
             value={(term as string) ?? ""}
             onChange={(e) => handleTermChange(e.target.value)}
-            className="w-full pl-8 pr-2.5 py-1.5 text-lg rounded-md border border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="w-full text-lg rounded-md border border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
+          <Popover open={regionPopOpen} onOpenChange={setRegionPopOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant={"outline"}
+                role="combobox"
+                aria-expanded={regionPopOpen}
+                className=" justify-between "
+              >
+                {region || "Województwo"}
+                <ChevronsUpDown className="opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className=" p-0 pointer-events-auto">
+              <Command>
+                <CommandInput
+                  placeholder="Wybierz województwo..."
+                  className="h-9"
+                />
+                <CommandList className="h-50">
+                  <CommandEmpty>Brak województwa</CommandEmpty>
+                  <CommandGroup>
+                    <CommandItem
+                      value={"Wszystko"}
+                      onSelect={() => {
+                        handleRegionChange("");
+                      }}
+                    >
+                      {"Wszystko"}
+                    </CommandItem>
+                    {[...regions].sort().map(
+                      (val) =>
+                        val && (
+                          <CommandItem
+                            key={val}
+                            value={val}
+                            onSelect={(currentValue) => {
+                              handleRegionChange(currentValue);
+                            }}
+                          >
+                            {val}
+                            <Check
+                              className={cn(
+                                "ml-auto",
+                                region === val ? "opacity-100" : "opacity-0",
+                              )}
+                            />
+                          </CommandItem>
+                        ),
+                    )}
+                  </CommandGroup>
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
+          <Popover open={cityPopOpen} onOpenChange={setCityPopOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant={"outline"}
+                role="combobox"
+                aria-expanded={cityPopOpen}
+                className=" justify-between "
+              >
+                {(city as string) || "Miejscowość"}
+                <ChevronsUpDown className="opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className=" p-0 pointer-events-auto">
+              <Command>
+                <CommandInput
+                  placeholder="Wybierz miejscowość..."
+                  className="h-9"
+                />
+                <CommandList className="h-50">
+                  <CommandEmpty>Brak miasta</CommandEmpty>
+                  <CommandGroup>
+                    <CommandItem
+                      value={"Wszystko"}
+                      onSelect={() => {
+                        handleCityChange("");
+                      }}
+                    >
+                      {"Wszystko"}
+                    </CommandItem>
+                    {[...cities].sort().map((val) => (
+                      <CommandItem
+                        key={val}
+                        value={val}
+                        onSelect={(currentValue) => {
+                          handleCityChange(currentValue);
+                        }}
+                      >
+                        {val}
+                        <Check
+                          className={cn(
+                            "ml-auto",
+                            city === val ? "opacity-100" : "opacity-0",
+                          )}
+                        />
+                      </CommandItem>
+                    ))}
+                  </CommandGroup>
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
+          <Popover open={locationPopOpen} onOpenChange={setLocationPopOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant={"outline"}
+                role="combobox"
+                aria-expanded={locationPopOpen}
+                className=" justify-between "
+              >
+                {(location as string) || "Miejsce"}
+                <ChevronsUpDown className="opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className=" p-0 pointer-events-auto">
+              <Command>
+                <CommandInput
+                  placeholder="Wybierz miejsce..."
+                  className="h-9"
+                />
+                <CommandList className="h-50">
+                  <CommandEmpty>Brak miejsca</CommandEmpty>
+                  <CommandGroup>
+                    <CommandItem
+                      value={"Wszystko"}
+                      onSelect={() => {
+                        handleLocationChange("");
+                      }}
+                    >
+                      {"Wszystko"}
+                    </CommandItem>
+                    {[...locations].sort().map((val) => (
+                      <CommandItem
+                        key={val}
+                        value={val}
+                        onSelect={(currentValue) => {
+                          handleLocationChange(currentValue);
+                        }}
+                      >
+                        {val}
+                        <Check
+                          className={cn(
+                            "ml-auto",
+                            location === val ? "opacity-100" : "opacity-0",
+                          )}
+                        />
+                      </CommandItem>
+                    ))}
+                  </CommandGroup>
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
+          <Popover open={typePopOpen} onOpenChange={setTypePopOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant={"outline"}
+                role="combobox"
+                aria-expanded={typePopOpen}
+                className=" justify-between "
+              >
+                {(type as string) || "Typ"}
+                <ChevronsUpDown className="opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className=" p-0 pointer-events-auto">
+              <Command>
+                <CommandInput
+                  placeholder="Wybierz miejsce..."
+                  className="h-9"
+                />
+                <CommandList className="h-50">
+                  <CommandEmpty>Brak typu</CommandEmpty>
+                  <CommandGroup>
+                    <CommandItem
+                      value={"Wszystko"}
+                      onSelect={() => {
+                        handleTypeChange("");
+                      }}
+                    >
+                      {"Wszystko"}
+                    </CommandItem>
+                    {[...types].sort().map((val) => (
+                      <CommandItem
+                        key={val}
+                        value={val}
+                        onSelect={(currentValue) => {
+                          handleTypeChange(currentValue);
+                        }}
+                      >
+                        {val}
+                        <Check
+                          className={cn(
+                            "ml-auto",
+                            type === val ? "opacity-100" : "opacity-0",
+                          )}
+                        />
+                      </CommandItem>
+                    ))}
+                  </CommandGroup>
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
         </div>
-
-        <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="region">
-            <AccordionTrigger className="py-2 text-lg font-medium hover:no-underline cursor-pointer">
-              {region ? `Województwo: ${region}` : "Województwo"}
-            </AccordionTrigger>
-            <AccordionContent className="flex flex-col gap-1.5 pt-1">
-              <Input
-                type="text"
-                placeholder="Filtruj województwa..."
-                value={filterSearch.region}
-                onChange={(e) => handleSearchChange("region", e.target.value)}
-                className="w-full px-2.5 py-1 text-lg rounded-md border border-input bg-background"
-              />
-              <div className="max-h-40 overflow-y-auto flex flex-col gap-0.5 pr-1">
-                <button
-                  type="button"
-                  onClick={() => handleRegionChange("")}
-                  className={cn(
-                    "flex items-center justify-between w-full px-2 py-1 text-lg rounded-md text-left transition-colors hover:bg-accent",
-                    !region && "bg-accent font-medium",
-                  )}
-                >
-                  Wszystko
-                  {!region && <Check className="h-3.5 w-3.5" />}
-                </button>
-                {filteredRegions.map((val) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => handleRegionChange(val)}
-                    className={cn(
-                      "flex items-center justify-between w-full px-2 py-1 text-lg rounded-md text-left transition-colors hover:bg-accent",
-                      region === val && "bg-accent font-medium",
-                    )}
-                  >
-                    {val}
-                    {region === val && <Check className="h-3.5 w-3.5" />}
-                  </button>
-                ))}
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="city">
-            <AccordionTrigger className="py-2 text-lg font-medium hover:no-underline cursor-pointer">
-              {city ? `Miejscowość: ${city}` : "Miejscowość"}
-            </AccordionTrigger>
-            <AccordionContent className="flex flex-col gap-1.5 pt-1">
-              <Input
-                type="text"
-                placeholder="Filtruj miejscowości..."
-                value={filterSearch.city}
-                onChange={(e) => handleSearchChange("city", e.target.value)}
-                className="w-full px-2.5 py-1 text-lg rounded-md border border-input bg-background"
-              />
-              <div className="max-h-40 overflow-y-auto flex flex-col gap-0.5 pr-1">
-                <button
-                  type="button"
-                  onClick={() => handleCityChange("")}
-                  className={cn(
-                    "flex items-center justify-between w-full px-2 py-1 text-lg rounded-md text-left transition-colors hover:bg-accent",
-                    !city && "bg-accent font-medium",
-                  )}
-                >
-                  Wszystko
-                  {!city && <Check className="h-3.5 w-3.5" />}
-                </button>
-                {filteredCities.map((val) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => handleCityChange(val)}
-                    className={cn(
-                      "flex items-center justify-between w-full px-2 py-1 text-lg rounded-md text-left transition-colors hover:bg-accent",
-                      city === val && "bg-accent font-medium",
-                    )}
-                  >
-                    {val}
-                    {city === val && <Check className="h-3.5 w-3.5" />}
-                  </button>
-                ))}
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="location">
-            <AccordionTrigger className="py-2 text-lg font-medium hover:no-underline cursor-pointer">
-              {location ? `Miejsce: ${location}` : "Miejsce"}
-            </AccordionTrigger>
-            <AccordionContent className="flex flex-col gap-1.5 pt-1">
-              <Input
-                type="text"
-                placeholder="Filtruj miejsca..."
-                value={filterSearch.location}
-                onChange={(e) => handleSearchChange("location", e.target.value)}
-                className="w-full px-2.5 py-1 text-lg rounded-md border border-input bg-background"
-              />
-              <div className="max-h-40 overflow-y-auto flex flex-col gap-0.5 pr-1">
-                <button
-                  type="button"
-                  onClick={() => handleLocationChange("")}
-                  className={cn(
-                    "flex items-center justify-between w-full px-2 py-1 text-lg rounded-md text-left transition-colors hover:bg-accent",
-                    !location && "bg-accent font-medium",
-                  )}
-                >
-                  Wszystko
-                  {!location && <Check className="h-3.5 w-3.5" />}
-                </button>
-                {filteredLocations.map((val) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => handleLocationChange(val)}
-                    className={cn(
-                      "flex items-center justify-between w-full px-2 py-1 text-lg rounded-md text-left transition-colors hover:bg-accent",
-                      location === val && "bg-accent font-medium",
-                    )}
-                  >
-                    {val}
-                    {location === val && <Check className="h-3.5 w-3.5" />}
-                  </button>
-                ))}
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="type">
-            <AccordionTrigger className="py-2 text-lg font-medium hover:no-underline cursor-pointer">
-              {type ? `Typ: ${type}` : "Typ"}
-            </AccordionTrigger>
-            <AccordionContent className="flex flex-col gap-1.5 pt-1">
-              <Input
-                type="text"
-                placeholder="Filtruj typy..."
-                value={filterSearch.type}
-                onChange={(e) => handleSearchChange("type", e.target.value)}
-                className="w-full px-2.5 py-1 text-lg rounded-md border border-input bg-background"
-              />
-              <div className="max-h-40 overflow-y-auto flex flex-col gap-0.5 pr-1">
-                <button
-                  type="button"
-                  onClick={() => handleTypeChange("")}
-                  className={cn(
-                    "flex items-center justify-between w-full px-2 py-1 text-lg rounded-md text-left transition-colors hover:bg-accent",
-                    !type && "bg-accent font-medium",
-                  )}
-                >
-                  Wszystko
-                  {!type && <Check className="h-3.5 w-3.5" />}
-                </button>
-                {filteredTypes.map((val) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => handleTypeChange(val)}
-                    className={cn(
-                      "flex items-center justify-between w-full px-2 py-1 text-lg rounded-md text-left transition-colors hover:bg-accent",
-                      type === val && "bg-accent font-medium",
-                    )}
-                  >
-                    {val}
-                    {type === val && <Check className="h-3.5 w-3.5" />}
-                  </button>
-                ))}
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
         <Button
           size="sm"
           className="w-full h-8 text-lg py-6 mt-6"
@@ -378,16 +409,13 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
       </div>
 
       <div className="grid lg:grid-cols-[30%_60%] lg:justify-between lg:items-start">
-        <div
-          aria-label="filters-desktop"
-          className="hidden lg:flex md:flex-col md:flex-1/4 sticky top-[112px] border border-black/10 bg-white dark:border-white/5 dark:bg-card rounded-sm shadow-md p-4 "
-        >
-          {renderFilterForm()}
-        </div>
-        <div
-          aria-label="filters-mobile"
-          className="lg:hidden bg-background/30 backdrop-blur py-2"
-        >
+        {isLg && (
+          <div className="sticky top-[112px] border border-black/10 bg-white dark:border-white/5 dark:bg-card rounded-sm shadow-md p-4">
+            {renderFilterForm()}
+          </div>
+        )}
+
+        {!isLg && (
           <Drawer
             open={drawerOpen}
             onOpenChange={setDrawerOpen}
@@ -408,16 +436,16 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
                   Dostosuj wyniki wyszukiwania
                 </DrawerDescription>
               </DrawerHeader>
-              {renderFilterForm()}
+              <div className="overflow-y-auto">{renderFilterForm()}</div>
             </DrawerContent>
           </Drawer>
-        </div>
+        )}
 
         <div aria-label="results" className="flex flex-col">
-          {filteredEvents.length > 0 ? (
+          {events.length > 0 ? (
             <div>
               <h1 className="p-4 pl-0 text-xl font-bold">{filterTitle}</h1>
-              {filteredEvents.map((event, index) => (
+              {events.map((event, index) => (
                 <div
                   key={event.documentId}
                   className="group scale-100 hover:scale-105 transition-all duration-300 custom-backdrop relative custom-backdrop p-4 my-8"
