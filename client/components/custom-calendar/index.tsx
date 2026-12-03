@@ -169,7 +169,7 @@ export default function CustomCalendar({ events, allBookedDates }: Props) {
                 aria-expanded={regionPopOpen}
                 className=" justify-between "
               >
-                {region || "Województwo"}
+                {(region as string) || "Województwo"}
                 <ChevronsUpDown className="opacity-50" />
               </Button>
             </PopoverTrigger>
