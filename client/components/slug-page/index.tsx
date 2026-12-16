@@ -97,11 +97,13 @@ export default function SlugPageComponent({ article, categorySlug }: Props) {
             {formatDateToLocal(article.createdAt!.toLocaleString())}
           </Badge>
         </div>
-        <h1 aria-label="article-title">{article.title}</h1>
-        <p className="text-foreground/70 font-bold">{article.excerpt}</p>
 
         <div className="grid grid-cols-1 xl:grid-cols-[50%_45%] xl:justify-between">
           <article aria-label="left-column">
+            <h1 className="my-6" aria-label="article-title">
+              {article.title}
+            </h1>
+
             <div className="relative " aria-label="image-wrapper">
               <Image
                 src={article.cover}
@@ -120,7 +122,7 @@ export default function SlugPageComponent({ article, categorySlug }: Props) {
                 </p>
               </div>
             </div>
-
+            <p className="text-foreground/70 font-bold">{article.excerpt}</p>
             <div
               dangerouslySetInnerHTML={{
                 __html: article.content,

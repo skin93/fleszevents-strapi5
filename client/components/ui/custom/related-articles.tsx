@@ -10,7 +10,7 @@ type Props = {
 export default function RelatedArticles({ articles }: Props) {
   return (
     <div
-      className="w-full flex-col justify-between items-start xl:sticky xl:top-[200px]"
+      className="w-full flex-col justify-between items-start xl:sticky xl:top-[150px]"
       aria-label="related-articles"
     >
       <h3 className="my-6 font-extrabold uppercase">Sprawdź również</h3>
